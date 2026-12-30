@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - brandG</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dark.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>brandG <span style="font-size:1rem; color:#ff4444;">ADMIN</span></h1></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Back to Site</a></li>
+                <li class="user-icon" id="userIcon">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    <span id="userName"></span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="admin-section">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab active" data-tab="products">Products</button>
+                <button type="button" class="admin-tab" data-tab="banners">Banners</button>
+                <button type="button" class="admin-tab" data-tab="brands">Popular Brands</button>
+                <button type="button" class="admin-tab" data-tab="hits">New Hits</button>
+                <button type="button" class="admin-tab" data-tab="sales">Sales</button>
+            </div>
+
+            <!-- ===== PRODUCTS ===== -->
+            <div class="admin-panel active" id="tab-products">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Add New Product</h3>
+                        <form id="addProductForm" class="admin-form">
+                            <div class="form-group"><label>Product Name</label><input type="text" id="pName" required></div>
+                            <div class="form-group"><label>Price ($)</label><input type="number" id="pPrice" required></div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="pCategory" required>
+                                    <option value="bags">Bags</option>
+                                    <option value="shoes">Shoes</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="accessories">Accessories</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Image</label>
+                                <input type="file" accept="image/*" required>
+                                <small class="hint">Картинка автоматически уменьшится. При редактировании можно не выбирать — останется старая.</small>
+                            </div>
+                            <div class="form-group"><label>Brand (optional)</label><input type="text" id="pBrand" placeholder="Gucci — если пусто, определится по названию"></div>
+                            <div class="form-group"><label>Material (optional)</label><input type="text" id="pMaterial" placeholder="Leather, Silk, Cotton…"></div>
+                            <div class="form-group"><label>Color (optional)</label><input type="text" id="pColor" placeholder="Black, Red…"></div>
+                            <div class="form-group"><label>Description</label><textarea id="pDesc" rows="3" required></textarea></div>
+                            <div class="form-group"><label>Sizes (comma separated, e.g., S, M, L or 41, 42)</label><input type="text" id="pSizes" placeholder="S, M, L, XL" required></div>
+                            <button type="submit" class="auth-btn">Add Product</button>
+                            <button type="button" class="auth-btn secondary cancel-edit" style="display:none;">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Current Products</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr></thead>
+                                <tbody id="productsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BANNERS ===== -->
+            <div class="admin-panel" id="tab-banners">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Add New Banner</h3>
+                        <form id="bannerForm" class="admin-form">
+                            <div class="form-group"><label>Title</label><input type="text" id="bTitle" required></div>
+                            <div class="form-group"><label>Subtitle</label><input type="text" id="bSubtitle"></div>
+                            <div class="form-group">
+                                <label>Image</label>
+                                <input type="file" accept="image/*" required>
+                                <small class="hint">Лучше широкая картинка, например 1600×700.</small>
+                            </div>
+                            <button type="submit" class="auth-btn">Add Banner</button>
+                            <button type="button" class="auth-btn secondary cancel-edit" style="display:none;">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Current Banners</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead><tr><th>Image</th><th>Title</th><th>Subtitle</th><th>Action</th></tr></thead>
+                                <tbody id="bannersTableBody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="reset-btn" data-reset="banners">Вернуть баннеры по умолчанию</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== POPULAR BRANDS ===== -->
+            <div class="admin-panel" id="tab-brands">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Add Popular Brand</h3>
+                        <form id="brandForm" class="admin-form">
+                            <div class="form-group"><label>Brand Name</label><input type="text" id="brName" required></div>
+                            <div class="form-group">
+                                <label>Opens category</label>
+                                <select id="brCategory" required>
+                                    <option value="bags">Bags</option>
+                                    <option value="shoes">Shoes</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="accessories">Accessories</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Image</label><input type="file" accept="image/*" required></div>
+                            <button type="submit" class="auth-btn">Add Brand</button>
+                            <button type="button" class="auth-btn secondary cancel-edit" style="display:none;">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Current Brands</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Action</th></tr></thead>
+                                <tbody id="brandsTableBody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="reset-btn" data-reset="brands">Вернуть бренды по умолчанию</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SALES ===== -->
+            <div class="admin-panel" id="tab-sales">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Add New Sale</h3>
+                        <form id="saleForm" class="admin-form">
+                            <div class="form-group"><label>Sale title</label><input type="text" id="sTitle" placeholder="Black Friday" required></div>
+                            <div class="form-group"><label>Discount (%)</label><input type="number" id="sDiscount" min="1" max="90" required></div>
+                            <div class="form-group">
+                                <label>Ends at (date &amp; time)</label>
+                                <input type="datetime-local" id="sEnd" required>
+                                <small class="hint">После этого времени цены автоматически вернутся к обычным.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Products on sale</label>
+                                <input type="text" id="sFilter" placeholder="Filter list…" style="margin-bottom:8px;">
+                                <div class="check-list" id="sProducts"></div>
+                            </div>
+                            <button type="submit" class="auth-btn">Add Sale</button>
+                            <button type="button" class="auth-btn secondary cancel-edit" style="display:none;">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Current Sales</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead><tr><th>Title</th><th>Discount</th><th>Ends</th><th>Products</th><th>Action</th></tr></thead>
+                                <tbody id="salesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== NEW HITS ===== -->
+            <div class="admin-panel" id="tab-hits">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Add New Hit</h3>
+                        <form id="hitForm" class="admin-form">
+                            <div class="form-group"><label>Product Name</label><input type="text" id="hName" required></div>
+                            <div class="form-group"><label>Price ($)</label><input type="number" id="hPrice" required></div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="hCategory" required>
+                                    <option value="bags">Bags</option>
+                                    <option value="shoes">Shoes</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="accessories">Accessories</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Badge</label>
+                                <select id="hBadge">
+                                    <option value="New">New</option>
+                                    <option value="Hot">Hot</option>
+                                    <option value="Limited">Limited</option>
+                                    <option value="Sale">Sale</option>
+                                    <option value="">No badge</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Image</label><input type="file" accept="image/*" required></div>
+                            <div class="form-group"><label>Description (optional)</label><textarea id="hDesc" rows="3"></textarea></div>
+                            <div class="form-group"><label>Sizes (optional, comma separated; empty = by category)</label><input type="text" id="hSizes" placeholder="S, M, L"></div>
+                            <button type="submit" class="auth-btn">Add Hit</button>
+                            <button type="button" class="auth-btn secondary cancel-edit" style="display:none;">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Current New Hits</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead><tr><th>Image</th><th>Name</th><th>Badge</th><th>Price</th><th>Action</th></tr></thead>
+                                <tbody id="hitsTableBody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="reset-btn" data-reset="hits">Вернуть New Hits по умолчанию</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="catalog.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

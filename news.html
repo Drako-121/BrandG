@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand News - brandG</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="dark.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h1>brandG</h1>
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="news.html" class="active">Brand News</a></li>
+    <li><a href="contacts.html">Contacts</a></li>
+    <!-- ССЫЛКА НА АДМИНКУ (скрыта по умолчанию) -->
+<li id="adminLink" style="display: none;">
+    <a href="admin.html" style="color: #ff4444; font-weight: 700;">⚙️ Admin Panel</a>
+</li>
+    <li class="user-icon" id="userIcon">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <span id="userName" style="display:none;"></span>
+    </li>
+    <li class="cart-icon" id="cartIcon">
+        <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </li>
+</ul>
+    </div>
+</nav>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">Brand News & Updates</h2>
+            
+            <div class="news-grid">
+                <article class="news-card" data-news="1">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Gucci News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 18, 2026</span>
+                        <h3>Gucci Unveils New Sustainable Collection</h3>
+                        <p class="news-short">Gucci has announced its latest eco-friendly fashion line, featuring recycled materials and sustainable production methods.</p>
+                        <button class="read-more-btn" data-news="1">Read More →</button>
+                    </div>
+                </article>
+
+                <article class="news-card" data-news="2">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Balenciaga News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 15, 2026</span>
+                        <h3>Balenciaga's Revolutionary Streetwear Line</h3>
+                        <p class="news-short">The iconic brand launches a groundbreaking streetwear collection that blends urban culture with high fashion.</p>
+                        <button class="read-more-btn" data-news="2">Read More →</button>
+                    </div>
+                </article>
+
+                <article class="news-card" data-news="3">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Chanel News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 12, 2026</span>
+                        <h3>Chanel's Winter 2026 Campaign Features Celebrity Icons</h3>
+                        <p class="news-short">Chanel's latest campaign showcases A-list celebrities wearing the brand's most exclusive pieces.</p>
+                        <button class="read-more-btn" data-news="3">Read More →</button>
+                    </div>
+                </article>
+
+                <article class="news-card" data-news="4">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Louis Vuitton News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 10, 2026</span>
+                        <h3>Louis Vuitton Collaborates with Contemporary Artists</h3>
+                        <p class="news-short">Louis Vuitton announces a unique collaboration with three renowned contemporary artists.</p>
+                        <button class="read-more-btn" data-news="4">Read More →</button>
+                    </div>
+                </article>
+
+                <article class="news-card" data-news="5">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Prada News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 8, 2026</span>
+                        <h3>Prada Opens Flagship Store in New York</h3>
+                        <p class="news-short">Prada celebrates the opening of its new flagship store on Fifth Avenue with an immersive shopping experience.</p>
+                        <button class="read-more-btn" data-news="5">Read More →</button>
+                    </div>
+                </article>
+
+                <article class="news-card" data-news="6">
+                    <div class="news-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&q=75&w=600&h=450&fit=crop&crop=faces,entropy" alt="Dior News">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 5, 2026</span>
+                        <h3>Dior's Digital Fashion Show Breaks Records</h3>
+                        <p class="news-short">Dior's latest virtual fashion show attracted over 10 million viewers worldwide.</p>
+                        <button class="read-more-btn" data-news="6">Read More →</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for full news -->
+    <div id="newsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="">
+                <span class="modal-date" id="modalDate"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalText"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>brandG</h3>
+                    <p>Your destination for luxury fashion</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="news.html">Brand News</a></li>
+                        <li><a href="contacts.html">Contacts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: info@brandg.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 brandG. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="news.js"></script>
+    <!-- Cart Modal -->
+<div id="cartModal" class="cart-modal">
+    <div class="cart-header">
+        <h2>Shopping Cart</h2>
+        <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <!-- Cart items will be inserted here -->
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="checkout-modal">
+    <div class="checkout-content">
+        <button class="close-cart" id="closeCheckout">&times;</button>
+        <div id="checkoutForm">
+            <h2>Checkout</h2>
+            <form class="checkout-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="orderTotal">$0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase. We will send you a confirmation email shortly.</p>
+            <button class="checkout-btn" id="continueShopping" style="margin-top: 20px;">Continue Shopping</button>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="auth-modal">
+    <div class="auth-content">
+        <button class="close-auth" id="closeAuth">&times;</button>
+        
+        <!-- Login Form -->
+        <div id="loginForm">
+            <h2>Welcome Back</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group remember-me">
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+                <button type="submit" class="auth-btn">Sign In</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Sign Up</a></p>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" style="display:none;">
+            <h2>Create Account</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirm">Confirm Password</label>
+                    <input type="password" id="registerConfirm" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+            </form>
+        </div>
+
+        <div id="userProfile" style="display:none;">
+            <h2>My Account</h2>
+            <div class="profile-info">
+                <p><strong>Name:</strong> <span id="profileName"></span></p>
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <p><strong>Role:</strong> <span id="adminBadge" class="admin-badge" style="display:none;">Administrator</span></p>
+            </div>
+            <button class="auth-btn logout-btn" id="logoutBtn">Sign Out</button>
+        </div>
+    </div>
+
+</div>
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="catalog.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

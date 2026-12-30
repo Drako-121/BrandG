@@ -1,0 +1,207 @@
+/* ===== Theme switch (оба режима) ===== */
+.theme-switch {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; margin-bottom: 18px; border: 1px solid #e3e3e3; border-radius: 10px;
+    cursor: pointer; font-weight: 600; font-size: .95rem; user-select: none;
+}
+.theme-switch.in-modal { margin: 0 40px 18px 0; }
+.theme-switch.in-nav { margin: 0; padding: 6px 10px; gap: 10px; font-size: .85rem; }
+.theme-switch input { display: none; }
+.theme-slider {
+    position: relative; width: 44px; height: 24px; background: #ccc; border-radius: 12px;
+    transition: background .25s; flex-shrink: 0;
+}
+.theme-slider::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    background: #fff; border-radius: 50%; transition: transform .25s; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.theme-switch input:checked + .theme-slider { background: #28a745; }
+.theme-switch input:checked + .theme-slider::after { transform: translateX(20px); }
+body, .navbar, .product-card, .news-card, .cart-modal, .auth-content, .checkout-content, .product-modal-content, .admin-card {
+    transition: background-color .25s, color .25s;
+}
+
+/* ===== DARK THEME ===== */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body {background:#121212;color:#d8d8d8}
+html[data-theme="dark"] .navbar {background:#1a1a1a;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .nav-menu {background:#1a1a1a}
+html[data-theme="dark"] .logo h1,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .nav-menu a:hover,
+html[data-theme="dark"] .nav-menu a.active,
+html[data-theme="dark"] .news-content h3,
+html[data-theme="dark"] .read-more,
+html[data-theme="dark"] .read-more-btn,
+html[data-theme="dark"] .contact-info h3,
+html[data-theme="dark"] .contact-form h3,
+html[data-theme="dark"] .info-item h4,
+html[data-theme="dark"] .social-icon,
+html[data-theme="dark"] .map-container h3,
+html[data-theme="dark"] .close-btn:hover,
+html[data-theme="dark"] .modal-body h2,
+html[data-theme="dark"] .cart-item-price,
+html[data-theme="dark"] .cart-item-size strong,
+html[data-theme="dark"] .close-cart:hover,
+html[data-theme="dark"] .price,
+html[data-theme="dark"] .profile-info strong,
+html[data-theme="dark"] .close-auth:hover,
+html[data-theme="dark"] .auth-switch a,
+html[data-theme="dark"] .product-modal-info h2,
+html[data-theme="dark"] .modal-price,
+html[data-theme="dark"] .size-section h3,
+html[data-theme="dark"] .close-product:hover,
+html[data-theme="dark"] #userName,
+html[data-theme="dark"] .sale-title,
+html[data-theme="dark"] .wish-view,
+html[data-theme="dark"] .search-all {color:#fff}
+html[data-theme="dark"] .nav-menu a.active::after,
+html[data-theme="dark"] .menu-toggle span {background:#fff}
+html[data-theme="dark"] .nav-menu a,
+html[data-theme="dark"] .brand-card h3,
+html[data-theme="dark"] .product-info h3,
+html[data-theme="dark"] .close-btn,
+html[data-theme="dark"] .close-cart,
+html[data-theme="dark"] .close-auth,
+html[data-theme="dark"] .close-product,
+html[data-theme="dark"] .form-group label {color:#d8d8d8}
+html[data-theme="dark"] .news-date,
+html[data-theme="dark"] .modal-date,
+html[data-theme="dark"] .cart-empty,
+html[data-theme="dark"] .news-content p,
+html[data-theme="dark"] .info-item p,
+html[data-theme="dark"] .modal-body p,
+html[data-theme="dark"] .map-address,
+html[data-theme="dark"] .auth-switch,
+html[data-theme="dark"] .modal-description,
+html[data-theme="dark"] .cart-item-size,
+html[data-theme="dark"] .no-results,
+html[data-theme="dark"] .toolbar-count {color:#a0a0a0}
+html[data-theme="dark"] .read-more:hover,
+html[data-theme="dark"] .read-more-btn:hover,
+html[data-theme="dark"] .social-icon:hover {color:#bbb}
+html[data-theme="dark"] .cart-icon svg,
+html[data-theme="dark"] .user-icon svg,
+html[data-theme="dark"] .search-box svg {fill:#fff}
+html[data-theme="dark"] .cart-empty svg {fill:#444}
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .cart-modal,
+html[data-theme="dark"] .cart-header,
+html[data-theme="dark"] .cart-footer,
+html[data-theme="dark"] .checkout-content,
+html[data-theme="dark"] .auth-content,
+html[data-theme="dark"] .product-modal-content,
+html[data-theme="dark"] .admin-card,
+html[data-theme="dark"] .filters-panel,
+html[data-theme="dark"] .search-panel,
+html[data-theme="dark"] .search-banner,
+html[data-theme="dark"] .admin-tab {background:#1e1e1e}
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .admin-card,
+html[data-theme="dark"] .map-wrapper,
+html[data-theme="dark"] .filters-panel {box-shadow:0 5px 18px rgba(0,0,0,.55)}
+html[data-theme="dark"] .product-card:hover,
+html[data-theme="dark"] .news-card:hover {box-shadow:0 10px 28px rgba(0,0,0,.7)}
+html[data-theme="dark"] .cart-modal {box-shadow:-5px 0 25px rgba(0,0,0,.7)}
+html[data-theme="dark"] .order-summary,
+html[data-theme="dark"] .profile-info,
+html[data-theme="dark"] .admin-table th {background:#262626}
+html[data-theme="dark"] .map-placeholder {background:#262626;color:#888}
+html[data-theme="dark"] .product-sizes-preview span {background:#2a2a2a;color:#bbb}
+html[data-theme="dark"] .admin-section {background:#121212}
+html[data-theme="dark"] .footer {background:#0a0a0a}
+html[data-theme="dark"] .footer-bottom {border-top-color:#2a2a2a}
+html[data-theme="dark"] .modal {background-color:rgba(0,0,0,.88)}
+html[data-theme="dark"] .cart-header,
+html[data-theme="dark"] .cart-item,
+html[data-theme="dark"] .cart-footer,
+html[data-theme="dark"] .order-item {border-color:#333}
+html[data-theme="dark"] .admin-table th,
+html[data-theme="dark"] .admin-table td {border-bottom-color:#333}
+html[data-theme="dark"] .admin-card h3 {border-bottom-color:#eee}
+html[data-theme="dark"] .order-total {border-top-color:#fff}
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group textarea,
+html[data-theme="dark"] .form-group select,
+html[data-theme="dark"] .checkout-form input,
+html[data-theme="dark"] .checkout-form textarea,
+html[data-theme="dark"] .auth-form input[type="email"],
+html[data-theme="dark"] .auth-form input[type="password"],
+html[data-theme="dark"] .auth-form input[type="text"],
+html[data-theme="dark"] .admin-form select,
+html[data-theme="dark"] .admin-form input[type="file"],
+html[data-theme="dark"] .toolbar-sort select,
+html[data-theme="dark"] .price-inputs input,
+html[data-theme="dark"] .search-box input {background:#2a2a2a;color:#eee;border-color:#444}
+html[data-theme="dark"] .search-box input {background:transparent;border:none}
+html[data-theme="dark"] .form-group input:focus,
+html[data-theme="dark"] .form-group textarea:focus,
+html[data-theme="dark"] .checkout-form input:focus,
+html[data-theme="dark"] .checkout-form textarea:focus,
+html[data-theme="dark"] .auth-form input:focus {border-color:#fff}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {color:#777}
+html[data-theme="dark"] .btn-add,
+html[data-theme="dark"] .btn-submit,
+html[data-theme="dark"] .checkout-btn,
+html[data-theme="dark"] .auth-btn,
+html[data-theme="dark"] .add-to-cart-btn {background:#f0f0f0;color:#111}
+html[data-theme="dark"] .btn-add:hover,
+html[data-theme="dark"] .btn-submit:hover,
+html[data-theme="dark"] .checkout-btn:hover,
+html[data-theme="dark"] .auth-btn:hover,
+html[data-theme="dark"] .add-to-cart-btn:hover {background:#fff}
+html[data-theme="dark"] .checkout-btn:disabled {background:#444;color:#888}
+html[data-theme="dark"] .logout-btn {background:#ff4444;color:#fff}
+html[data-theme="dark"] .logout-btn:hover {background:#cc0000}
+html[data-theme="dark"] .filter-btn,
+html[data-theme="dark"] .toolbar-btn,
+html[data-theme="dark"] .no-results button {background:#1e1e1e;color:#eee;border-color:#bbb}
+html[data-theme="dark"] .filter-btn:hover,
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .toolbar-btn:hover,
+html[data-theme="dark"] .toolbar-btn.open,
+html[data-theme="dark"] .admin-tab.active {background:#f0f0f0;color:#111;border-color:#f0f0f0}
+html[data-theme="dark"] .admin-tab {color:#eee;border-color:#555}
+html[data-theme="dark"] .auth-btn.secondary {background:transparent;color:#eee;border:2px solid #888}
+html[data-theme="dark"] .quantity-btn {background:#2a2a2a;color:#eee;border-color:#444}
+html[data-theme="dark"] .quantity-btn:hover {background:#f0f0f0;color:#111;border-color:#f0f0f0}
+html[data-theme="dark"] .size-btn {background:#2a2a2a;color:#eee;border-color:#444}
+html[data-theme="dark"] .size-btn:hover {border-color:#fff}
+html[data-theme="dark"] .size-btn.selected {background:#f0f0f0;color:#111;border-color:#f0f0f0}
+html[data-theme="dark"] .price-old {color:#777}
+html[data-theme="dark"] .price-new,
+html[data-theme="dark"] .cart-item-price .price-new,
+html[data-theme="dark"] .search-item-price .price-new,
+html[data-theme="dark"] .modal-price .price-new {color:#ff5a6e}
+html[data-theme="dark"] .wish-btn {background:rgba(30,30,30,.95)}
+html[data-theme="dark"] .wish-btn svg {stroke:#eee}
+html[data-theme="dark"] .wish-btn.active svg {fill:#ff4444;stroke:#ff4444}
+html[data-theme="dark"] .sale-section {background:#241416}
+html[data-theme="dark"] .sale-countdown > div {border:1px solid #333}
+html[data-theme="dark"] .sale-timer {color:#ff5a6e}
+html[data-theme="dark"] .search-backdrop {background:rgba(0,0,0,.7)}
+html[data-theme="dark"] .search-box {border-bottom-color:#eee}
+html[data-theme="dark"] .search-close {color:#eee}
+html[data-theme="dark"] .search-item:hover,
+html[data-theme="dark"] .search-item.active {background:#2a2a2a}
+html[data-theme="dark"] .search-note,
+html[data-theme="dark"] .search-item-meta {color:#999}
+html[data-theme="dark"] .search-note b {color:#fff}
+html[data-theme="dark"] .chip {border-color:#444;color:#eee}
+html[data-theme="dark"] .chip:hover {background:#f0f0f0;color:#111;border-color:#f0f0f0}
+html[data-theme="dark"] .chip-check span {border-color:#555}
+html[data-theme="dark"] .chip-check input:checked + span {background:#f0f0f0;color:#111;border-color:#f0f0f0}
+html[data-theme="dark"] .search-banner a {color:#fff}
+html[data-theme="dark"] .filters-reset,
+html[data-theme="dark"] .reset-btn {color:#aaa}
+html[data-theme="dark"] .hint {color:#999}
+html[data-theme="dark"] .check-list {border-color:#444}
+html[data-theme="dark"] .theme-switch {border-color:#3a3a3a}
+html[data-theme="dark"] .map-wrapper iframe {filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9)}
+.theme-toggle { background: none; border: 1px solid #ccc; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem; }
+html[data-theme="dark"] .theme-toggle { border-color: #555; }
+html[data-theme="dark"] .place-order-btn { background: #f0f0f0; color: #111; }

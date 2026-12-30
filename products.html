@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - brandG</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="dark.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>brandG</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="news.html">Brand News</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+                <!-- ССЫЛКА НА АДМИНКУ (скрыта по умолчанию) -->
+<li id="adminLink" style="display: none;">
+    <a href="admin.html" style="color: #ff4444; font-weight: 700;">⚙️ Admin Panel</a>
+</li>
+                <li class="user-icon" id="userIcon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span id="userName" style="display:none;"></span>
+                </li>
+                <li class="cart-icon" id="cartIcon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="bags">Bags</button>
+                <button class="filter-btn" data-filter="shoes">Shoes</button>
+                <button class="filter-btn" data-filter="clothing">Clothing</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- BAGS -->
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Bag">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Marmont Bag</h3>
+                        <p class="price">$2,450</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&q=75&w=400&h=400&fit=crop" alt="Dior Bag">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dior Saddle Bag</h3>
+                        <p class="price">$3,800</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&q=75&w=400&h=400&fit=crop" alt="Chanel Bag">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chanel Classic Flap</h3>
+                        <p class="price">$8,500</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Bag">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Neverfull</h3>
+                        <p class="price">$1,760</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Bag">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Re-Edition</h3>
+                        <p class="price">$1,290</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&q=75&w=400&h=400&fit=crop" alt="Balenciaga Bag">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Balenciaga City Bag</h3>
+                        <p class="price">$2,150</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Backpack">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Ophidia Backpack</h3>
+                        <p class="price">$1,590</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bags">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Tote">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Galleria Tote</h3>
+                        <p class="price">$2,750</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- SHOES -->
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&q=75&w=400&h=400&fit=crop" alt="Balenciaga Sneakers">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Balenciaga Triple S</h3>
+                        <p class="price">$890</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Loafers">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Horsebit Loafers</h3>
+                        <p class="price">$750</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&q=75&w=400&h=400&fit=crop" alt="Chanel Sneakers">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chanel Sneakers</h3>
+                        <p class="price">$950</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Sneakers">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Archlight</h3>
+                        <p class="price">$1,190</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Sneakers">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Cloudbust</h3>
+                        <p class="price">$690</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&q=75&w=400&h=400&fit=crop" alt="Dior Sneakers">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dior B23 High-Top</h3>
+                        <p class="price">$1,100</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Sneakers">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Trainer</h3>
+                        <p class="price">$1,050</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoes">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Loafers">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Leather Loafers</h3>
+                        <p class="price">$680</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- CLOTHING -->
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&q=75&w=400&h=400&fit=crop" alt="Chanel Jacket">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chanel Tweed Jacket</h3>
+                        <p class="price">$5,200</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&q=75&w=400&h=400&fit=crop" alt="Balenciaga Hoodie">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Balenciaga Oversized Hoodie</h3>
+                        <p class="price">$1,290</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Dress">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Silk Dress</h3>
+                        <p class="price">$3,400</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Coat">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Monogram Coat</h3>
+                        <p class="price">$4,800</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Jacket">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Nylon Jacket</h3>
+                        <p class="price">$2,100</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&q=75&w=400&h=400&fit=crop" alt="Dior Sweater">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dior Wool Sweater</h3>
+                        <p class="price">$1,650</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&q=75&w=400&h=400&fit=crop" alt="Dior T-Shirt">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dior Cotton T-Shirt</h3>
+                        <p class="price">$520</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="clothing">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Blazer">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Wool Blazer</h3>
+                        <p class="price">$3,200</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- ACCESSORIES -->
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Wallet">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Wallet</h3>
+                        <p class="price">$1,150</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&q=75&w=400&h=400&fit=crop" alt="Prada Sunglasses">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Prada Sunglasses</h3>
+                        <p class="price">$420</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&q=75&w=400&h=400&fit=crop" alt="Gucci Belt">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gucci Belt</h3>
+                        <p class="price">$450</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&q=75&w=400&h=400&fit=crop" alt="Chanel Earrings">
+                        <span class="badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chanel Earrings</h3>
+                        <p class="price">$890</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&q=75&w=400&h=400&fit=crop" alt="Balenciaga Watch">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Balenciaga Watch</h3>
+                        <p class="price">$1,200</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&q=75&w=400&h=400&fit=crop" alt="Dior Scarf">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dior Silk Scarf</h3>
+                        <p class="price">$550</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&q=75&w=400&h=400&fit=crop" alt="Chanel Sunglasses">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chanel Oversized Sunglasses</h3>
+                        <p class="price">$380</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&q=75&w=400&h=400&fit=crop" alt="Louis Vuitton Watch">
+                        <span class="badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Louis Vuitton Tambour Watch</h3>
+                        <p class="price">$4,500</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>brandG</h3>
+                    <p>Your destination for luxury fashion</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="news.html">Brand News</a></li>
+                        <li><a href="contacts.html">Contacts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: info@brandg.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 brandG. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+<div id="productModal" class="product-modal">
+    <div class="product-modal-content">
+        <button class="close-product" id="closeProduct">&times;</button>
+        <div class="product-modal-body">
+            <div class="product-modal-image">
+                <img id="modalProductImage" src="" alt="">
+            </div>
+            <div class="product-modal-info">
+                <h2 id="modalProductName"></h2>
+                <p class="modal-price" id="modalProductPrice"></p>
+                <p class="modal-description" id="modalProductDesc"></p>
+                
+                <div class="size-section">
+                    <h3>Select Size</h3>
+                    <div class="size-options" id="sizeOptions"></div>
+                    <p class="size-error" id="sizeError">Please select a size</p>
+                </div>
+                
+                <button class="add-to-cart-btn" id="modalAddToCart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-content">
+            <button class="close-cart" id="closeCheckout">&times;</button>
+            <div id="checkoutForm">
+                <h2>Checkout</h2>
+                <form class="checkout-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="orderItems"></div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span id="orderTotal">$0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+            <div id="successMessage" class="success-message">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                <h2>Order Placed Successfully!</h2>
+                <p>Thank you for your purchase. We will send you a confirmation email shortly.</p>
+                <button class="checkout-btn" id="continueShopping" style="margin-top: 20px;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-content">
+            <button class="close-auth" id="closeAuth">&times;</button>
+            <div id="loginForm">
+                <h2>Welcome Back</h2>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-group remember-me">
+                        <label>
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Sign Up</a></p>
+                </form>
+            </div>
+            <div id="registerForm" style="display:none;">
+                <h2>Create Account</h2>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirm">Confirm Password</label>
+                        <input type="password" id="registerConfirm" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+                </form>
+            </div>
+            <div id="userProfile" style="display:none;">
+                <h2>My Account</h2>
+                <div class="profile-info">
+                    <p><strong>Name:</strong> <span id="profileName"></span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Role:</strong> <span id="adminBadge" class="admin-badge" style="display:none;">Administrator</span></p>
+                </div>
+                <button class="auth-btn logout-btn" id="logoutBtn">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="catalog.js"></script>
+    <script src="shop.js"></script>
+    <script src="products.js"></script>
+    <script src="product-modal.js"></script>
+    <script src="cart.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
