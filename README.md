@@ -3,7 +3,7 @@
 **A luxury fashion store that runs entirely in your browser.**
 brandG is a multi-page demo shop with a product catalog, cart, wishlist, timed sales and an admin panel for managing the storefront.
 
-> Live demo: `https://YOUR_USERNAME.github.io/brandG/` (replace after deploying)
+> Live demo: `https://brandgshop.netlify.app` (replace after deploying)
 
 ## ✨ Features
 
